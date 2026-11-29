@@ -28,6 +28,44 @@ const page = (title, body) => `<!DOCTYPE html>
 <title>${title}</title>
 <link rel="stylesheet" href="style.css">
 <main>${body}</main>
+  <button class="theme-toggle" aria-label="toggle-color">
+    <span class="tog-dark">dark-mode</span>
+    <span class="tog-light">light-mode</span></button>
+    <script>(function() {
+
+
+    const storedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+function readTheme() {
+    try {
+      return localStorage.getItem('theme');
+    } catch {
+      return null;
+    }
+  }
+  function writeTheme(value) {
+    try {
+      localStorage.setItem('theme', value);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+}
+    if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    }
+
+    const toggle = document.querySelector('.theme-toggle');
+    if (toggle) {
+        toggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        });
+    }
+})();
+</script>
 </html>`;
 
 fs.mkdirSync("site", { recursive: true });
@@ -41,12 +79,13 @@ for (const post of posts) {
 const list = posts
   .map((post) => `<li class="list-blogs"><time>${post.date}</time> - <a href="${post.slug}.html">${post.title}</a></li>`)
   .join("");
-  // main page maker
+// main page maker
 fs.writeFileSync("site/index.html", page("What if the sky wasn't the limit?", `
   <a class="github" href="https://github.com/sky-src" target="_blank" >@sky-src</a>
   <a class="email" href="mailto:sky.src.sec@gmail.com" target="_blank" > @sky.src.sec</a>
   <h1 class="heading-main">What if 
   <a class="main-head"> the sky </a> wasn't the limit?</h1>
-  <ul>${list}</ul>`));
+  <ul>${list}</ul>
+`));
 
 if (fs.existsSync("style.css")) fs.copyFileSync("style.css", "site/style.css");

@@ -3,26 +3,50 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
 @import "tailwindcss/preflight.css" layer(base);
-@import url("https://googleapis.com");
+
+:root,
+
+[data-theme="dark"] {
+        --bg: #131313;
+    --text-main: rgb(210, 210, 210);
+    --text-blue: rgb(70, 163, 255);
+    --text-sec: rgb(143, 143, 143);
+    --text-tri: rgb(204, 204, 204);
+    --text-li-blue: rgb(144, 218, 255);
+}
+
+[data-theme=light] {
+    --bg: #f0f0f0;
+    --text-main: rgb(55, 55, 55);
+    --text-blue: rgb(70, 163, 255);
+    --text-sec: rgb(90, 90, 90);
+    --text-tri: rgb(65, 65, 65);
+    --text-li-blue: rgb(0, 108, 215);
+}
+
+[data-theme="light"] .tog-light,
+[data-theme="dark"] .tog-dark {
+    display: none;
+}
 
 .lexend {
-  font-family: "Lexend", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 300;
-  font-style: normal;
+    font-family: "Lexend", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
 }
 
 html {
-  font-family: "Lexend", sans-serif;
-  background-color: #131313;
+    font-family: "Lexend", sans-serif;
+    background-color: var(--bg);
 }
 
-body{
+body {
     font-family: "Lexend", sans-serif;
 }
 
 .heading-main {
-    color: rgb(210, 210, 210);
+    color: var(--text-main);
     left: 0;
     line-height: 50px;
     padding: 20px;
@@ -34,36 +58,36 @@ body{
     font-size: 50px;
 }
 
-.main-head{
-  color:  rgb(70, 163, 255);
+.main-head {
+    color: var(--text-blue);
 
 }
 
-.list-blogs{
+.list-blogs {
     padding-top: 20px;
-    color: rgb(143, 143, 143);
+    color: var(--text-sec);
     left: 0;
     line-height: 30px;
     position: absolute;
     text-align: center;
-  top: 45%;
+    top: 45%;
     width: 100%;
     font-size: 25px;
 }
 
-.list-blogs a{
-    color: white;
+.list-blogs a {
+    color: var(--text-main);
     text-decoration: underline;
 }
 
-a:hover{
-    color: rgb(144, 218, 255);
+a:hover {
+    color: var(--text-li-blue);
     text-decoration: underline;
-font-style: italic;
+    font-style: italic;
 }
 
-.post-title{
-    color: rgb(255, 255, 255);
+.post-title {
+    color: var(--text-main);
     left: 0;
     line-height: 30px;
     margin-top: 0;
@@ -74,8 +98,8 @@ font-style: italic;
     font-size: 30px;
 }
 
-.time{
-    color: rgb(147, 147, 147);
+.time {
+    color: var(--text-sec);
     left: 0;
     line-height: 30px;
     margin-top: 0;
@@ -86,8 +110,8 @@ font-style: italic;
     font-size: 25px;
 }
 
-p{
-    color: rgb(204, 204, 204);
+p {
+    color: var(--text-tri);
     left: 14%;
     line-height: 20px;
     margin-top: 0;
@@ -98,25 +122,40 @@ p{
     font-size: 18px;
 }
 
-.back{
+.back {
     padding: 10px;
     font-size: 30px;
-  color:  rgb(70, 163, 255);
+    color: var(--text-blue);
 }
 
-.github{
-        color: rgb(204, 204, 204);
-        position: absolute;
+.github {
+    color: var(--text-tri);
+    position: absolute;
     text-align: left;
     left: 10px;
     top: 10px;
     font-size: 20px;
 }
 
-.email{
-        color: rgb(204, 204, 204);
+.email {
+    color: var(--text-tri);
     position: absolute;
     right: 10px;
-        font-size: 20px;
-    top:10px;
+    font-size: 20px;
+    top: 10px;
+}
+
+.theme-toggle{
+    cursor: pointer;
+    color: var(--text-tri);
+    position: fixed;
+    font-size: 20px;
+    bottom: 0px;
+    right: 0px;
+    padding: 10px;
+}
+
+.tog-dark,
+.tog-light {
+position: static;
 }
