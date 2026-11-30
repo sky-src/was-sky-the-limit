@@ -18,6 +18,8 @@ const posts = fs.readdirSync("posts")
   .map(readPost)
   .sort((a, b) => b.date.localeCompare(a.date));
 
+//AI had been used for debugging the logic of the dark and light mode toggle.
+
 const page = (title, body) => `<!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">
@@ -28,16 +30,13 @@ const page = (title, body) => `<!DOCTYPE html>
 <title>${title}</title>
 <link rel="stylesheet" href="style.css">
 <main>${body}</main>
+
   <button class="theme-toggle" aria-label="toggle-color">
     <span class="tog-dark">dark-mode</span>
     <span class="tog-light">light-mode</span></button>
-    <script>(function() {
-
-
-    const storedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-function readTheme() {
+<script>
+(function() {
+  function readTheme() {
     try {
       return localStorage.getItem('theme');
     } catch {
@@ -48,22 +47,25 @@ function readTheme() {
     try {
       localStorage.setItem('theme', value);
     } catch {
-      // Ignore storage errors in restricted contexts
     }
-}
-    if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-    }
+  }
+  const storedTheme = readTheme();
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initialTheme = storedTheme === 'dark' || storedTheme === 'light'
+    ? storedTheme
+    : (prefersDark ? 'dark' : 'light');
 
-    const toggle = document.querySelector('.theme-toggle');
-    if (toggle) {
-        toggle.addEventListener('click', () => {
-            const current = document.documentElement.getAttribute('data-theme');
-            const next = current === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        });
-    }
+  document.documentElement.setAttribute('data-theme', initialTheme);
+
+  const toggle = document.querySelector('.theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      writeTheme(next);
+    });
+  }
 })();
 </script>
 </html>`;
