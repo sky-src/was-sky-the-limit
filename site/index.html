@@ -12,8 +12,9 @@
   <a class="email" href="mailto:sky.src.sec@gmail.com" target="_blank" > @sky.src.sec</a>
   <h1 class="heading-main">What if 
   <a class="main-head"> the sky </a> wasn't the limit?</h1>
-  <ul><li class="list-blogs"><time>2026-11-24</time> - <a href="ello.html">Hello internet👋</a></li></ul>
+  <ul><li class="list-blogs"><time>2026-11-30</time> - <a href="What-does-it-mean-to-reach-the-sky.html">What does it mean to reach the sky??</a></li><br>    <li class="list-blogs"><time>2026-11-24</time> - <a href="ello.html">Hello internet👋</a></li></ul>
 </main>
+
   <button class="theme-toggle" aria-label="toggle-color">
     <span class="tog-dark">dark-mode</span>
     <span class="tog-light">light-mode</span></button>
@@ -26,15 +27,12 @@
       return null;
     }
   }
-
   function writeTheme(value) {
     try {
       localStorage.setItem('theme', value);
     } catch {
-      // Ignore storage errors in restricted contexts
     }
   }
-
   const storedTheme = readTheme();
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   const initialTheme = storedTheme === 'dark' || storedTheme === 'light'
