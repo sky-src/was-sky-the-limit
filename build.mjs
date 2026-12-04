@@ -80,7 +80,7 @@ for (const post of posts) {
 
 const list = posts
   .map((post) => `<li class="list-blogs"><time>${post.date}</time> - <a href="${post.slug}.html">${post.title}</a></li>`)
-  .join("<br>    ");
+  .join("");
 // main page maker
 fs.writeFileSync("site/index.html", page("What if the sky wasn't the limit?", `
   <a class="github" href="https://github.com/sky-src" target="_blank" >@sky-src</a>

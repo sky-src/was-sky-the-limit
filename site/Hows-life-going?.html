@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+<title>What does it mean to reach the sky??</title>
+<link rel="stylesheet" href="style.css">
+<main><a class="back" href="index.html">sky</a><h1 class="post-title">What does it mean to reach the sky??</h1><time class="time">2026-11-30</time></main>
+
+  <button class="theme-toggle" aria-label="toggle-color">
+    <span class="tog-dark">dark-mode</span>
+    <span class="tog-light">light-mode</span></button>
+<script>
+(function() {
+  function readTheme() {
+    try {
+      return localStorage.getItem('theme');
+    } catch {
+      return null;
+    }
+  }
+  function writeTheme(value) {
+    try {
+      localStorage.setItem('theme', value);
+    } catch {
+    }
+  }
+  const storedTheme = readTheme();
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initialTheme = storedTheme === 'dark' || storedTheme === 'light'
+    ? storedTheme
+    : (prefersDark ? 'dark' : 'light');
+
+  document.documentElement.setAttribute('data-theme', initialTheme);
+
+  const toggle = document.querySelector('.theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      writeTheme(next);
+    });
+  }
+})();
+</script>
+</html>

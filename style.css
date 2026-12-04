@@ -1,5 +1,4 @@
 /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
-@layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
   :root, :host {
@@ -11,28 +10,7 @@
     --default-mono-font-family: var(--font-mono);
   }
 }
-@layer utilities {
-  .table {
-    display: table;
-  }
-  .border-collapse {
-    border-collapse: collapse;
-  }
-  .resize {
-    resize: both;
-  }
-  .border {
-    border-style: var(--tw-border-style);
-    border-width: 1px;
-  }
-  .underline {
-    text-decoration-line: underline;
-  }
-  .outline {
-    outline-style: var(--tw-outline-style);
-    outline-width: 1px;
-  }
-}
+@layer utilities;
 @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
 @layer base {
   *, ::after, ::before, ::backdrop, ::file-selector-button {
@@ -234,10 +212,7 @@ body {
   color: var(--text-sec);
   left: 0;
   line-height: 30px;
-  position: absolute;
   text-align: center;
-  top: 45%;
-  width: 100%;
   font-size: 25px;
 }
 .list-blogs a {
@@ -314,21 +289,7 @@ p {
 .tog-dark, .tog-light {
   position: static;
 }
-@property --tw-border-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
-}
-@property --tw-outline-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
-}
-@layer properties {
-  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
-    *, ::before, ::after, ::backdrop {
-      --tw-border-style: solid;
-      --tw-outline-style: solid;
-    }
-  }
+ul {
+  margin-top: 50%;
+  width: 100%;
 }

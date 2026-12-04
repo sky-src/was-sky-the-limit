@@ -68,10 +68,7 @@ body {
     color: var(--text-sec);
     left: 0;
     line-height: 30px;
-    position: absolute;
     text-align: center;
-    top: 45%;
-    width: 100%;
     font-size: 25px;
 }
 
@@ -158,4 +155,10 @@ p {
 .tog-dark,
 .tog-light {
 position: static;
+}
+
+ul{
+    margin-top: 50%;
+    width: 100%;
+    
 }
