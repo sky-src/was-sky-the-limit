@@ -71,19 +71,19 @@ const page = (title, body) => `<!DOCTYPE html>
 </script>
 </html>`;
 
-fs.mkdirSync("site", { recursive: true });
+fs.mkdirSync("docs", { recursive: true });
 
 for (const post of posts) {
   // post maker 
   const body = `<a class="back" href="index.html">sky</a><h1 class="post-title">${post.title}</h1><time class="time">${post.date}</time>${post.html}`;
-  fs.writeFileSync(`site/${post.slug}.html`, page(post.title, body));
+  fs.writeFileSync(`docs/${post.slug}.html`, page(post.title, body));
 }
 
 const list = posts
   .map((post) => `<li class="list-blogs"><time>${post.date}</time> - <a href="${post.slug}.html">${post.title}</a></li>`)
   .join("");
 // main page maker
-fs.writeFileSync("site/index.html", page("What if the sky wasn't the limit?", `
+fs.writeFileSync("docs/index.html", page("What if the sky wasn't the limit?", `
   <a class="github" href="https://github.com/sky-src" target="_blank" >@sky-src</a>
   <a class="email" href="mailto:sky.src.sec@gmail.com" target="_blank" > @sky.src.sec</a>
   <h1 class="heading-main">What if 
@@ -91,4 +91,4 @@ fs.writeFileSync("site/index.html", page("What if the sky wasn't the limit?", `
   <ul>${list}</ul>
 `));
 
-if (fs.existsSync("style.css")) fs.copyFileSync("style.css", "site/style.css");
+if (fs.existsSync("style.css")) fs.copyFileSync("style.css", "docs/style.css");
