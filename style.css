@@ -1,4 +1,5 @@
 /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
   :root, :host {
@@ -10,7 +11,28 @@
     --default-mono-font-family: var(--font-mono);
   }
 }
-@layer utilities;
+@layer utilities {
+  .table {
+    display: table;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .resize {
+    resize: both;
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
+}
 @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
 @layer base {
   *, ::after, ::before, ::backdrop, ::file-selector-button {
@@ -196,12 +218,10 @@ body {
   color: var(--text-main);
   left: 0;
   line-height: 50px;
-  padding: 20px;
-  margin-top: -100px;
-  position: absolute;
-  text-align: center;
-  top: 45%;
+  padding: 100px;
+  margin-top: 200px;
   width: 100%;
+  text-align: center;
   font-size: 50px;
 }
 .main-head {
@@ -249,13 +269,13 @@ a:hover {
 p {
   color: var(--text-tri);
   left: 14%;
-  line-height: 20px;
+  line-height: 34px;
   margin-top: 0;
   position: absolute;
   text-align: center;
   top: 15%;
   width: 75%;
-  font-size: 18px;
+  font-size: 28px;
 }
 .back {
   padding: 10px;
@@ -290,6 +310,36 @@ p {
   position: static;
 }
 ul {
-  margin-top: 50%;
+  margin-top: 30px;
   width: 100%;
+}
+img {
+  color: var(--text-tri);
+  left: 24%;
+  line-height: 20px;
+  margin-top: 0;
+  position: absolute;
+  text-align: center;
+  top: 55%;
+  width: 50%;
+  font-size: 18px;
+  padding-bottom: 10%;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-border-style: solid;
+      --tw-outline-style: solid;
+    }
+  }
 }

@@ -1,0 +1,4 @@
+title: Why not talk about the grind?
+date:  2026-12-10
+
+I've been seeing a lot of motivational stuff on my FYPs; they all make it seem like "you have to take that one step to move forward" but is it really that easy? There are a lot of factors that need to push you forward later, but do people consider talking about the grind? So that's where I'm going with this; we should normalize talking about the grind. The grind isn't pretty, but it's the pain right now that pushes us to become better people. With this new fancy, fangled AI thing, it's even more common for people who want to get the results without the pain to get there. The grind shows people that you tried, failed, and kept coming back. Why would people want to hide this? This beauty shows your drive to achieve a desire most others may never reach. I hope people will talk more about their desire to become better.
