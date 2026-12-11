@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="./img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+<title>Soooooo, my pixel's batery sucks...</title>
+<link rel="stylesheet" href="style.css">
+<main><a class="back" href="index.html">sky</a><h1 class="post-title">Soooooo, my pixel's batery sucks...</h1><time class="time">2026-12-10</time><p>I own a Pixel 10 (its a google phone). I&#39;ve been using it for ~1 year and 2 months and the battery seems like garbage. I have days with 3-5hr screentimes with me just texting people or watching videos and my phone goes from 80 -&gt; ~15 (i have the limit to 80 optimization thing). My battery health is at 95%. Is this normal?</p>
+</main>
+
+  <button class="theme-toggle" aria-label="toggle-color">
+    <span class="tog-dark">dark-mode</span>
+    <span class="tog-light">light-mode</span></button>
+<script>
+(function() {
+  function readTheme() {
+    try {
+      return localStorage.getItem('theme');
+    } catch {
+      return null;
+    }
+  }
+  function writeTheme(value) {
+    try {
+      localStorage.setItem('theme', value);
+    } catch {
+    }
+  }
+  const storedTheme = readTheme();
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initialTheme = storedTheme === 'dark' || storedTheme === 'light'
+    ? storedTheme
+    : (prefersDark ? 'dark' : 'light');
+
+  document.documentElement.setAttribute('data-theme', initialTheme);
+
+  const toggle = document.querySelector('.theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      writeTheme(next);
+    });
+  }
+})();
+</script>
+</html>

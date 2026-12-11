@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="./img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+<title>What does it mean to reach the sky??</title>
+<link rel="stylesheet" href="style.css">
+<main><a class="back" href="index.html">sky</a><h1 class="post-title">What does it mean to reach the sky??</h1><time class="time">2026-11-30</time><p>It&#39;s been a wonder of me. Why do people say &quot;aim for the sky&quot;?  We&#39;ve gotten taught that there was space above the sky, a vast open place with vast emptiness and vast amounts of stuff (I guess this is what it means to be sparse). So why don&#39;t people say &quot;aim for the vastness of the universe&quot; or &quot;aim for space&quot;? Especially in this new modern world with people becoming increasingly less creative, people should tell others to aim for something so vast and new. People should try new things, try a new route to school, or talk with that one person in your class you&#39;ve not been talking to, all the way to those seemingly unobtainable dreams. But this new modern world is trying to strip away this curiosity with AI. Specifically, the misuse of AI is being used as a replacement for human thinking and human creativity instead of complementing human thinking and creativity. But this is a topic for another blog post (OMG, CAN&#39;T THIS WORLD GET LESS CONFUSING?!?!?!?!?). </p>
+</main>
+
+  <button class="theme-toggle" aria-label="toggle-color">
+    <span class="tog-dark">dark-mode</span>
+    <span class="tog-light">light-mode</span></button>
+<script>
+(function() {
+  function readTheme() {
+    try {
+      return localStorage.getItem('theme');
+    } catch {
+      return null;
+    }
+  }
+  function writeTheme(value) {
+    try {
+      localStorage.setItem('theme', value);
+    } catch {
+    }
+  }
+  const storedTheme = readTheme();
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initialTheme = storedTheme === 'dark' || storedTheme === 'light'
+    ? storedTheme
+    : (prefersDark ? 'dark' : 'light');
+
+  document.documentElement.setAttribute('data-theme', initialTheme);
+
+  const toggle = document.querySelector('.theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      writeTheme(next);
+    });
+  }
+})();
+</script>
+</html>
