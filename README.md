@@ -8,9 +8,7 @@ A personal blog by sky.
 # Installation
 - Clone the repository
 - Go into the root directory of the project
-- Run `node build.mjs`
-(this will install dependencies, like maker and serve, for the project to run)
-- Run [for MacOS and Linux] `sudo npx serve site` - [for Windows] `npx serve site`
+- Run [for MacOS and Linux] `sudo npx serve docs` - [for Windows] `npx serve docs`
 
 ---
 # Feature list
